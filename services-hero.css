@@ -1,75 +1,231 @@
-/* Services-only hero: approved hazy gardener above the garden cutaway. */
-.services-page-hero {
-  position: relative;
-}
-.services-page-hero .services-hero-art {
-  width: min(1200px, 100%);
+/* Services page: real garden photos in a responsive, softly feathered mosaic. */
+.services-page-hero.services-mosaic-hero {
+  padding: 0;
+  overflow: hidden;
   background: #fff;
+  border-bottom: 0;
 }
-.services-hero-pictures {
+.services-mosaic-shell {
   position: relative;
-  width: 68%;
-  aspect-ratio: 4 / 5;
-  margin-left: auto;
   isolation: isolate;
+  width: min(1420px, 100%);
+  height: clamp(590px, 55vw, 760px);
+  margin: 0 auto;
 }
-.services-hero-pictures img {
+.services-mosaic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.services-mosaic-tile {
   position: absolute;
   display: block;
-  height: auto;
-  mix-blend-mode: multiply;
-}
-.services-hero-pictures .services-hero-gardener {
-  width: 45%;
-  right: 0;
-  top: 0;
-  z-index: 2;
-}
-.services-hero-pictures .services-hero-garden {
-  width: 80%;
-  left: 8%;
-  top: 36%;
-  z-index: 1;
-}
-.services-page-hero .services-hero-title {
-  top: clamp(40px, 7vw, 90px);
-  max-width: 80%;
-  z-index: 3;
-}
-.services-page-hero .services-page-copy {
-  position: absolute;
-  top: clamp(290px, 27vw, 350px);
-  left: max(22px, calc((100% - 1090px) / 2));
-  width: min(34%, 390px);
+  width: 25%;
+  aspect-ratio: 1;
   padding: 0;
-  z-index: 3;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: zoom-in;
+  filter: drop-shadow(0 3px 9px rgba(255,255,255,.92));
+  transition: transform .25s ease, filter .25s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.services-page-hero .services-page-copy .lead {
-  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
-  line-height: 1.35;
+.services-mosaic-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+.services-mosaic-tile:nth-child(1) { left: 29%; top: 16%; width: 42%; z-index: 1; }
+.services-mosaic-tile:nth-child(2) { left: 3%; top: 0; width: 26%; z-index: 2; }
+.services-mosaic-tile:nth-child(3) { left: 71%; top: 0; width: 26%; z-index: 2; }
+.services-mosaic-tile:nth-child(4) { left: 0; top: 34%; width: 27%; z-index: 3; }
+.services-mosaic-tile:nth-child(5) { left: 1%; top: 55%; width: 23%; z-index: 4; }
+.services-mosaic-tile:nth-child(6) { left: 24%; top: 56%; width: 23%; z-index: 4; }
+.services-mosaic-tile:nth-child(7) { left: 48%; top: 56%; width: 23%; z-index: 4; }
+.services-mosaic-tile:nth-child(8) { left: 73%; top: 35%; width: 26%; z-index: 3; }
+.services-mosaic-tile:hover,
+.services-mosaic-tile:focus-visible {
+  z-index: 7;
+  transform: scale(1.045);
+  filter: drop-shadow(0 5px 15px rgba(28,94,70,.25));
+}
+.services-mosaic-tile:focus-visible {
+  outline: 3px solid #1675cf;
+  outline-offset: 3px;
+  border-radius: 45%;
+}
+.services-mosaic-title {
+  position: absolute;
+  z-index: 8;
+  top: 34%;
+  left: 4%;
+  width: min(38%, 520px);
+  padding: 22px 30px 24px 16px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 42% 50%, rgba(255,255,255,.97) 0%, rgba(255,255,255,.87) 60%, rgba(255,255,255,0) 100%);
+}
+.services-hero-eyebrow {
+  margin-bottom: 10px;
+  color: var(--rt-green, #08794c);
+  font-size: clamp(.7rem, 1vw, .85rem);
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.services-mosaic-title h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.7rem, 5.4vw, 4.65rem);
+  line-height: .99;
+  letter-spacing: -.035em;
+}
+.services-mosaic-title h1 span {
+  display: block;
+  -webkit-text-stroke: 1px rgba(255,255,255,.96);
+  paint-order: stroke fill;
+  text-shadow: 0 0 5px rgba(255,255,255,1), 0 0 15px rgba(255,255,255,.98), 0 2px 4px rgba(13,55,35,.2);
+}
+.services-mosaic-title h1 span:first-child { color: #08794c; }
+.services-mosaic-title h1 span:nth-child(2) { color: #1675cf; }
+.services-mosaic-title h1 span:last-child { color: #08794c; }
+.services-page-copy {
+  padding-top: clamp(12px, 2vw, 24px);
+  padding-bottom: clamp(28px, 4vw, 46px);
+}
+.services-page-copy .lead {
+  max-width: 1080px;
+  margin: 0;
+  color: #1675cf;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  line-height: 1.25;
+}
+
+/* Same lightbox frame for every photo; the whole original proportion is kept. */
+.services-lightbox {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(94vw, 1500px);
+  height: min(92vh, 1100px);
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 20px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255,255,255,.08);
+}
+.services-lightbox::backdrop {
+  background: rgba(15, 28, 23, .82);
+  backdrop-filter: blur(5px);
+}
+.services-lightbox figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.services-lightbox figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 8px 36px rgba(0,0,0,.35);
+}
+.services-lightbox-close {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 22px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: rgba(20,35,30,.6);
+  color: #fff;
+  font-size: 31px;
+  line-height: 1;
+  cursor: pointer;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 @media (max-width: 700px) {
-  .services-hero-pictures {
-    width: 100%;
+  .services-mosaic-shell {
+    height: auto;
+    padding: 0 0 14px;
   }
-  .services-page-hero .services-hero-title {
-    top: 18px;
-    left: 4.5%;
-    max-width: 62%;
-  }
-  .services-page-hero .services-page-copy {
-    position: static;
+  .services-mosaic-title {
+    position: relative;
+    top: auto;
+    left: auto;
     width: auto;
-    padding: 0 22px 30px;
+    padding: 28px 5vw 16px;
+    background: none;
   }
-  .services-page-hero .services-page-copy .lead {
-    font-size: clamp(1.22rem, 5.8vw, 1.5rem);
-    line-height: 1.28;
+  .services-mosaic-title h1 {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    line-height: 1;
   }
+  .services-mosaic {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 31vw;
+    gap: 0;
+    overflow: visible;
+    padding: 0 2vw;
+  }
+  .services-mosaic-tile,
+  .services-mosaic-tile:nth-child(n) {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    z-index: auto;
+    margin: -3vw 0;
+  }
+  .services-mosaic-tile:nth-child(4),
+  .services-mosaic-tile:nth-child(5),
+  .services-mosaic-tile:nth-child(6) { transform: translateX(4%); }
+  .services-mosaic-tile:nth-child(7),
+  .services-mosaic-tile:nth-child(8) { transform: translateX(32%); }
+  .services-mosaic-tile:hover,
+  .services-mosaic-tile:focus-visible { transform: scale(1.035); z-index: 8; }
+  .services-page-copy { padding: 12px 22px 30px; }
+  .services-page-copy .lead { font-size: clamp(1.22rem, 5.8vw, 1.5rem); line-height: 1.28; }
+  .services-lightbox { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; padding: 12px; border-radius: 0; }
+  .services-lightbox figure img { max-width: 100%; max-height: 100%; }
+  .services-lightbox-close { top: 16px; right: 16px; }
 }
-/* Supersede the removed animation's reduced-motion poster fallback. */
 @media (prefers-reduced-motion: reduce) {
-  .services-page-hero .services-hero-art {
-    background: #fff;
-  }
+  .services-mosaic-tile { transition: none; }
 }
