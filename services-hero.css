@@ -1,4 +1,4 @@
-/* Services page: real garden photos in a responsive, softly feathered mosaic. */
+/* The selected compact, organic photo mosaic stays a composition of real work photos. */
 .services-page-hero.services-mosaic-hero {
   padding: 0;
   overflow: hidden;
@@ -8,94 +8,81 @@
 .services-mosaic-shell {
   position: relative;
   isolation: isolate;
-  width: min(1420px, 100%);
-  height: clamp(590px, 55vw, 760px);
+  width: min(1536px, 100%);
   margin: 0 auto;
+  aspect-ratio: 3 / 2;
 }
 .services-mosaic {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
-.services-mosaic-tile {
-  position: absolute;
-  display: block;
-  width: 25%;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  cursor: zoom-in;
-  filter: drop-shadow(0 3px 9px rgba(255,255,255,.92));
-  transition: transform .25s ease, filter .25s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.services-mosaic-tile img {
+.services-mosaic-artwork {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.services-mosaic-tile:nth-child(1) { left: 29%; top: 16%; width: 42%; z-index: 1; }
-.services-mosaic-tile:nth-child(2) { left: 3%; top: 0; width: 26%; z-index: 2; }
-.services-mosaic-tile:nth-child(3) { left: 71%; top: 0; width: 26%; z-index: 2; }
-.services-mosaic-tile:nth-child(4) { left: 0; top: 34%; width: 27%; z-index: 3; }
-.services-mosaic-tile:nth-child(5) { left: 1%; top: 55%; width: 23%; z-index: 4; }
-.services-mosaic-tile:nth-child(6) { left: 24%; top: 56%; width: 23%; z-index: 4; }
-.services-mosaic-tile:nth-child(7) { left: 48%; top: 56%; width: 23%; z-index: 4; }
-.services-mosaic-tile:nth-child(8) { left: 73%; top: 35%; width: 26%; z-index: 3; }
-.services-mosaic-tile:hover,
-.services-mosaic-tile:focus-visible {
-  z-index: 7;
-  transform: scale(1.045);
-  filter: drop-shadow(0 5px 15px rgba(28,94,70,.25));
+.services-mosaic-tile {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  clip-path: var(--hotspot);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
 }
+.services-mosaic-tile:hover { background: rgba(255,255,255,.06); }
 .services-mosaic-tile:focus-visible {
   outline: 3px solid #1675cf;
-  outline-offset: 3px;
-  border-radius: 45%;
+  outline-offset: -5px;
+  background: rgba(255,255,255,.13);
 }
-.services-mosaic-title {
-  position: absolute;
+/* The first headline row sits in white; the second crosses the image edge. */
+.services-mosaic-heading {
+  position: relative;
   z-index: 8;
-  top: 34%;
-  left: 4%;
-  width: min(38%, 520px);
-  padding: 22px 30px 24px 16px;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 42% 50%, rgba(255,255,255,.97) 0%, rgba(255,255,255,.87) 60%, rgba(255,255,255,0) 100%);
+  width: min(1536px, 100%);
+  height: clamp(36px, 6.2vw, 94px);
+  margin: 0 auto;
+  background: #fff;
 }
-.services-hero-eyebrow {
-  margin-bottom: 10px;
-  color: var(--rt-green, #08794c);
-  font-size: clamp(.7rem, 1vw, .85rem);
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.services-mosaic-title h1 {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
+.services-page-hero .services-mosaic-title {
+  position: absolute;
+  top: 7%;
+  left: 3%;
+  z-index: 8;
   margin: 0;
+  padding: 0;
+  pointer-events: none;
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(2.7rem, 5.4vw, 4.65rem);
-  line-height: .99;
+  font-size: clamp(1.2rem, 3.2vw, 3rem);
+  line-height: 1;
   letter-spacing: -.035em;
 }
-.services-mosaic-title h1 span {
-  display: block;
-  -webkit-text-stroke: 1px rgba(255,255,255,.96);
-  paint-order: stroke fill;
-  text-shadow: 0 0 5px rgba(255,255,255,1), 0 0 15px rgba(255,255,255,.98), 0 2px 4px rgba(13,55,35,.2);
+.services-title-first {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: .24em;
+  white-space: nowrap;
 }
-.services-mosaic-title h1 span:first-child { color: #08794c; }
-.services-mosaic-title h1 span:nth-child(2) { color: #1675cf; }
-.services-mosaic-title h1 span:last-child { color: #08794c; }
+.services-title-first span:first-child { color: #08794c; }
+.services-title-first span:last-child { color: #1675cf; }
+.services-title-second {
+  position: absolute;
+  top: calc(100% + .2em);
+  left: 0;
+  color: #08794c;
+  -webkit-text-stroke: 1px rgba(255,255,255,.98);
+  paint-order: stroke fill;
+  text-shadow: 0 0 5px rgba(255,255,255,1), 0 0 15px rgba(255,255,255,.98), 0 2px 4px rgba(13,55,35,.24);
+  white-space: nowrap;
+}
 .services-page-copy {
   padding-top: clamp(12px, 2vw, 24px);
   padding-bottom: clamp(28px, 4vw, 46px);
@@ -176,50 +163,7 @@
 }
 
 @media (max-width: 700px) {
-  .services-mosaic-shell {
-    height: auto;
-    padding: 0 0 14px;
-  }
-  .services-mosaic-title {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: auto;
-    padding: 28px 5vw 16px;
-    background: none;
-  }
-  .services-mosaic-title h1 {
-    font-size: clamp(2rem, 8vw, 2.8rem);
-    line-height: 1;
-  }
-  .services-mosaic {
-    position: relative;
-    inset: auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 31vw;
-    gap: 0;
-    overflow: visible;
-    padding: 0 2vw;
-  }
-  .services-mosaic-tile,
-  .services-mosaic-tile:nth-child(n) {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 1;
-    z-index: auto;
-    margin: -3vw 0;
-  }
-  .services-mosaic-tile:nth-child(4),
-  .services-mosaic-tile:nth-child(5),
-  .services-mosaic-tile:nth-child(6) { transform: translateX(4%); }
-  .services-mosaic-tile:nth-child(7),
-  .services-mosaic-tile:nth-child(8) { transform: translateX(32%); }
-  .services-mosaic-tile:hover,
-  .services-mosaic-tile:focus-visible { transform: scale(1.035); z-index: 8; }
+  .services-mosaic-shell { width: 100%; }
   .services-page-copy { padding: 12px 22px 30px; }
   .services-page-copy .lead { font-size: clamp(1.22rem, 5.8vw, 1.5rem); line-height: 1.28; }
   .services-lightbox { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; padding: 12px; border-radius: 0; }
