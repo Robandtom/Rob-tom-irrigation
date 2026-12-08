@@ -1977,3 +1977,15 @@ footer .footer-social-link:focus-visible {
     padding-top: 105px !important;
   }
 }
+
+/* Allow the Q & A navigation entry to fit the established desktop header. */
+@media (min-width:901px) and (max-width:1200px) {
+ .main-nav .nav-links { gap:14px; }
+ .site-header .nav { gap:16px; }
+}
+@media (min-width:901px) and (max-width:1100px) {
+ .site-header .nav { flex-wrap:wrap; padding-block:12px; }
+ .site-header .main-nav { order:3; width:100%; margin-left:0; }
+ .site-header .nav-links { justify-content:center; }
+ .site-header .header-quote { margin-left:auto; }
+}

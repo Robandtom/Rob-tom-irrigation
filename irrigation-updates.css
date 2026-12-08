@@ -1,0 +1,44 @@
+/* Q&A and above-ground additions, December 2026. */
+.qa-hero { padding:0; background:#fff; max-width:1600px; margin:0 auto; }
+.qa-hero-image { width:100%; height:auto; }
+.qa-mobile-heading { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.qa-list { max-width:1080px; display:grid; gap:24px; }
+.qa-card { padding:clamp(22px,4vw,38px); border:1px solid #d3e6ef; border-left:6px solid #1976cc; border-radius:20px; background:#f1f8ff; scroll-margin-top:24px; }
+.qa-page main .qa-card:nth-child(3n+1) { background:#f0f7ff!important; }
+.qa-page main .qa-card:nth-child(3n+2) { background:#f1f9ee!important; border-color:#d8e9d1; border-left-color:#478b23; }
+.qa-page main .qa-card:nth-child(3n) { background:#edf9f8!important; border-color:#cde9e5; border-left-color:#168479; }
+.qa-page main .qa-card h2 { font-size:clamp(1.25rem,2.7vw,1.65rem); line-height:1.35; color:#1269a8; margin:0 0 17px; }
+.qa-page main .qa-card:nth-child(3n+2) h2 { color:#326a19; }
+.qa-card p { font-size:1.0625rem; line-height:1.8; margin:0 0 15px; }
+.qa-card p:last-child { margin-bottom:0; }
+.qa-card a,.micro-section p a,.zone-section p a { color:#095f9b; text-decoration:underline; text-underline-offset:3px; }
+.supplier-table-scroll { overflow-x:auto; max-width:100%; margin:24px 0; border-radius:12px; }
+.supplier-table { border-collapse:collapse; width:100%; min-width:590px; font-size:1rem; line-height:1.6; background:#fff; }
+.supplier-table caption { text-align:left; padding:0 0 12px; font-size:.9375rem; font-weight:700; color:#34556b; }
+.supplier-table th,.supplier-table td { padding:17px; border:1px solid #d4e5ed; text-align:left; vertical-align:top; }
+.supplier-table thead th { background:#176eae; color:#fff; }
+.supplier-table tbody th { width:25%; background:#f4f9fc; }
+.supplier-area { display:block; font-size:.9375rem; font-weight:400; margin-top:5px; }
+.micro-intro { align-items:start; }
+.micro-section figure { margin:0; }
+.micro-photo { padding-top:20px; }
+.micro-photo img { width:100%; height:auto; border-radius:18px; }
+.micro-section figcaption { font-size:.9375rem; line-height:1.65; margin-top:12px; color:#446174; }
+.micro-section .micro-video { margin:32px auto 0; width:min(100%,340px); }
+.micro-video video { display:block; width:100%; height:auto; max-height:590px; border-radius:16px; background:#163c2e; }
+.micro-rule-note { border-left:3px solid #1976cc; padding-left:16px; }
+.zone-controls { padding:28px; background:#f0f8f3; border-radius:18px; border-left:4px solid #08794c; }
+.zone-controls h3 { color:#08794c; font-size:1.35rem; line-height:1.4; margin:0 0 15px; }
+#seasonal-services article { scroll-margin-top:24px; }
+a:focus-visible,video:focus-visible,.supplier-table-scroll:focus-visible { outline:3px solid #1976cc; outline-offset:4px; }
+@media(max-width:600px) {
+ .qa-mobile-heading { position:static; width:auto; height:auto; overflow:visible; clip-path:none; white-space:normal; padding:28px 20px 0; }
+ .qa-mobile-heading h1 { color:#358419; font-size:clamp(2rem,8vw,3rem); line-height:1.12; margin:12px 0; }
+ .qa-mobile-heading h1 span { color:#1976cc; }
+ .qa-mobile-heading p { color:#1976cc; line-height:1.6; margin:10px 0; }
+ .qa-mobile-heading p:first-child { color:#358419; font-weight:800; }
+ .qa-hero-image { height:300px; width:100%; object-fit:cover; object-position:right center; }
+ .qa-card { border-radius:14px; padding:22px 18px; }
+ .micro-photo { padding-top:0; }
+ .micro-section .micro-video { width:min(100%,300px); }
+}
