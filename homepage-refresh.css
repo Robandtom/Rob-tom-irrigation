@@ -1,0 +1,20 @@
+/* Homepage refresh: a shared reading order at every viewport width. */
+.hero .hero-content .eyebrow{font-size:clamp(1.1rem,2vw,1.65rem);line-height:1.35;letter-spacing:.1em}
+.homepage-service-sections.service-cards{display:flex;flex-direction:column;gap:54px;max-width:920px;margin:44px auto 0}
+.homepage-service-sections .service-card{padding:30px;background:#fff;border:1px solid #e1ecef;border-radius:21px;min-width:0}
+.homepage-service-sections .service-card h3{font-size:clamp(1.75rem,3.1vw,2.5rem);line-height:1.2;margin:0 0 24px;color:#0b6040}
+.homepage-service-sections .service-photo{display:block;width:100%;max-width:760px;height:auto;object-fit:contain;margin:0 auto 24px;border-radius:14px}
+.homepage-service-sections .timer-photo{max-width:340px}
+.homepage-service-sections .service-card p{font-size:16px;line-height:1.65}
+.homepage-service-sections .service-explore{display:inline-block;margin:18px 0 0;font-size:1rem}
+.homepage-service-sections .diagram-link{display:block;margin:30px auto 0;text-decoration:none;max-width:850px}
+.homepage-service-sections .diagram-link img{display:block;width:100%;height:auto;border-radius:8px}
+.homepage-service-sections .diagram-link span{display:block;text-align:center;font-size:.875rem;font-weight:600;margin-top:8px}
+.diagram-link:focus-visible,.service-explore:focus-visible{outline:3px solid #1675cf;outline-offset:5px}
+.hosepipe-box>div{min-width:0;width:100%}.drip-conditions{line-height:1.65}
+.supplier-table-scroll{overflow-x:auto;max-width:100%;margin:24px 0;border-radius:12px}
+.supplier-table{border-collapse:collapse;width:100%;min-width:590px;font-size:1rem;line-height:1.6;background:#fff}
+.supplier-table caption{text-align:left;padding:0 0 12px;font-size:.9375rem;font-weight:700;color:#34556b}
+.supplier-table th,.supplier-table td{padding:17px;border:1px solid #d4e5ed;text-align:left;vertical-align:top}
+.supplier-table thead th{background:#176eae;color:#fff}.supplier-table tbody th{width:25%;background:#f4f9fc}.supplier-area{display:block;font-size:.875rem;font-weight:400;margin-top:5px}.supplier-table-scroll:focus-visible{outline:3px solid #1976cc;outline-offset:4px}
+@media(max-width:700px){.homepage-service-sections.service-cards{gap:32px}.homepage-service-sections .service-card{padding:20px 14px}.homepage-service-sections .service-photo{margin-bottom:20px}.homepage-service-sections .timer-photo{max-width:280px}.homepage-service-sections .diagram-link{margin-top:24px}.supplier-table th,.supplier-table td{padding:12px}}
