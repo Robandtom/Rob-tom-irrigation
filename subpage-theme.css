@@ -412,3 +412,47 @@ main h2:not(.work-page h2), .work-page h2 { color:#166eaa; }
     text-shadow: 0 0 5px rgba(255,255,255,1), 0 0 14px rgba(255,255,255,.98), 0 0 26px rgba(255,255,255,.92), 0 2px 4px rgba(0,0,0,.32);
   }
 }
+
+/* Shared interior page headings and compact navigation */
+main .services-page-hero h1.services-mosaic-title,main .qa-hero #qa-title,
+main .underground-hero-title h1, main .above-ground-hero-title h1, main.work-page .work-container h1 {
+ font:italic 500 clamp(2.25rem,5vw,4.2rem)/1.12 Georgia,'Times New Roman',serif;
+ letter-spacing:normal;
+ color:#08794c!important;
+ gap:0;
+}
+main .services-mosaic-heading {height:clamp(50px,6.5vw,88px)}
+main .services-title-second {top:100%}
+main .qa-hero .qa-mobile-heading {
+ position:static;clip-path:none;white-space:normal;width:auto;height:auto;
+ padding:10px 4% 0;overflow:visible;
+}
+main .qa-mobile-heading p {margin:3px 0;color:#1675cf}
+main .qa-mobile-heading #qa-title {margin:4px 0}
+main #qa-title span {color:#1675cf;display:block}
+main .qa-hero .qa-hero-image {display:block;width:175%;max-width:none;margin-left:-75%;height:auto}
+@media(min-width:601px){
+ main > section.qa-hero:first-child {display:grid;grid-template-columns:44% 56%;align-items:center}
+ main .qa-hero .qa-mobile-heading {padding:4% 0 4% 8%}
+ main .qa-hero .qa-photo {overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 16%)}
+}
+@media(max-width:700px), (max-width:900px) and (max-height:500px) and (pointer:coarse){
+ main.work-page {padding-top:16px}
+ main.work-page .work-container h1 {margin-top:0}
+ main .above-ground-page-hero {padding-top:14px}
+ main > section.qa-hero:first-child {padding:0;overflow:hidden}
+ body > header:not(.site-header) .nav {flex-wrap:nowrap;min-height:0!important;padding-block:8px;gap:8px}
+ body > header:not(.site-header) .nav nav {position:static;width:auto;margin-left:auto}
+ body > header:not(.site-header) .nav .menu-btn {display:block!important;min-width:44px;min-height:44px;font-size:30px;cursor:pointer}
+ body > header:not(.site-header) .nav > .btn {display:none!important}
+ body > header:not(.site-header) .nav {position:relative}
+ body > header:not(.site-header) .nav nav ul {display:none!important;position:absolute;inset:100% 0 auto;background:white;z-index:100;max-height:65dvh;overflow:auto;padding:8px 16px;box-shadow:0 8px 12px #1232}
+ body > header:not(.site-header) .nav nav ul.open {display:flex!important;flex-flow:column nowrap;gap:0}
+ body > header:not(.site-header) .nav nav a {display:block;padding:12px;font-size:16px}
+}
+@media(max-width:700px){
+ main :is(.page-hero,.qa-hero) h1:is(.services-mosaic-title,#qa-title),main .underground-hero-title h1,main .above-ground-hero-title h1,main.work-page .work-container h1 {font-size:clamp(1.8rem,8vw,2.5rem)!important}
+ main .services-mosaic-heading {height:clamp(40px,10vw,52px)}
+ main .page-hero:not([class*="-page-hero"]) {padding-top:14px}
+}
+main .qa-photo {overflow:hidden}
